@@ -78,6 +78,22 @@
     chip.classList.toggle("is-visible", Boolean(text));
   }
 
+  function addVideoButton() {
+    if (document.getElementById("audit-video-button")) return;
+    var trigger = Array.from(root.querySelectorAll("a,button")).find(function (node) {
+      return node.textContent.trim().replace(/؟$/, "").trim() === "كيف تعمل الأداة";
+    });
+    if (!trigger || !trigger.parentElement) return;
+    var link = document.createElement("a");
+    link.id = "audit-video-button";
+    link.href = "https://youtu.be/55Wb6GSQ4yM";
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.className = trigger.className;
+    link.textContent = "شرح استخدام الأداة";
+    trigger.insertAdjacentElement("afterend", link);
+  }
+
   var LOGO_URL = "https://hazemmousa852-dot.github.io/marjaak-alqanuni/brand/logo-512.png";
 
   function applyToolLogo() {
@@ -96,6 +112,7 @@
   function applyEnhancements() {
     applyToolLogo();
     addTrustStrip();
+    addVideoButton();
     addStatusGuide();
     clarifyPartialLabels();
     updateProgressChip();
